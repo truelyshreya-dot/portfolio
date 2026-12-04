@@ -1017,20 +1017,67 @@ footer p {
     }
 }
 
-/* ---------- Accessibility ---------- */
 
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-    }
+/* ===== WORKING ANIMATED CYBERSECURITY BACKGROUND ===== */
+
+html {
+    min-height: 100%;
+    background: #020817;
 }
 
-a:focus-visible {
-    outline: 2px solid var(--blue-bright);
-    outline-offset: 4px;
-    border-radius: 4px;
+body {
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+}
+
+/* Animated canvas */
+#network-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    display: block;
+}
+
+/* Transparent page sections */
+#home,
+#about,
+#skills,
+#projects,
+#education,
+#contact,
+.projects-section,
+footer {
+    background: transparent !important;
+}
+
+/* Navigation */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(3, 9, 28, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+/* Keep cards readable */
+.project-card,
+.skill-card,
+.education-card,
+.about-content,
+.contact-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    #network-bg {
+        display: none;
+    }
 }
