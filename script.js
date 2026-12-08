@@ -82,3 +82,173 @@ cards.forEach(function (card) {
     observer.observe(card);
 
 });
+// =========================
+// ANIMATED CYBERSECURITY NETWORK BACKGROUND
+// =========================
+
+(function () {
+    const canvas = document.getElementById("network-bg");
+
+    if (!canvas) {
+        console.error("Canvas #network-bg not found in index.html");
+        return;
+    }
+
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) return;
+
+    let width;
+    let height;
+    let particles = [];
+    let animationFrame;
+
+    const particleCount = 75;
+    const connectionDistance = 140;
+
+    const mouse = {
+        x: null,
+        y: null,
+        radius: 150
+    };
+
+    // Resize canvas
+    function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = width * pixelRatio;
+        canvas.height = height * pixelRatio;
+
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+
+        ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+        createParticles();
+    }
+
+    // Create particles
+    function createParticles() {
+        particles = [];
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.6,
+                vy: (Math.random() - 0.5) * 0.6,
+                radius: Math.random() * 1.8 + 1
+            });
+        }
+    }
+
+    // Draw particles and connecting lines
+    function drawNetwork() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Update and draw particles
+        particles.forEach(function (particle) {
+            particle.x += particle.vx;
+            particle.y += particle.vy;
+
+            // Bounce at screen edges
+            if (particle.x < 0 || particle.x > width) {
+                particle.vx *= -1;
+            }
+
+            if (particle.y < 0 || particle.y > height) {
+                particle.vy *= -1;
+            }
+
+            // Mouse interaction
+            if (mouse.x !== null && mouse.y !== null) {
+                const dx = particle.x - mouse.x;
+                const dy = particle.y - mouse.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < mouse.radius && distance > 0) {
+                    const force = (mouse.radius - distance) / mouse.radius;
+
+                    particle.x += (dx / distance) * force * 1.5;
+                    particle.y += (dy / distance) * force * 1.5;
+                }
+            }
+
+            // Draw particle
+            ctx.beginPath();
+            ctx.arc(
+                particle.x,
+                particle.y,
+                particle.radius,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle = "rgba(75, 220, 255, 0.8)";
+            ctx.fill();
+        });
+
+        // Draw connecting lines
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+                const p1 = particles[i];
+                const p2 = particles[j];
+
+                const dx = p1.x - p2.x;
+                const dy = p1.y - p2.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < connectionDistance) {
+                    const opacity = 1 - distance / connectionDistance;
+
+                    ctx.beginPath();
+                    ctx.moveTo(p1.x, p1.y);
+                    ctx.lineTo(p2.x, p2.y);
+
+                    ctx.strokeStyle =
+                        `rgba(0, 170, 255, ${opacity * 0.35})`;
+
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                }
+            }
+        }
+
+        animationFrame = requestAnimationFrame(drawNetwork);
+    }
+
+    // Mouse movement
+    window.addEventListener("mousemove", function (event) {
+        mouse.x = event.clientX;
+        mouse.y = event.clientY;
+    });
+
+    window.addEventListener("mouseout", function () {
+        mouse.x = null;
+        mouse.y = null;
+    });
+
+    // Touch support
+    window.addEventListener("touchmove", function (event) {
+        if (event.touches.length > 0) {
+            mouse.x = event.touches[0].clientX;
+            mouse.y = event.touches[0].clientY;
+        }
+    }, { passive: true });
+
+    window.addEventListener("touchend", function () {
+        mouse.x = null;
+        mouse.y = null;
+    });
+
+    // Resize screen
+    window.addEventListener("resize", resizeCanvas);
+
+    // Start animation
+    resizeCanvas();
+    drawNetwork();
+
+})();
