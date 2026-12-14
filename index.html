@@ -71,6 +71,7 @@
 </head>
 
 <body>
+    
 <canvas id="network-bg" aria-hidden="true"></canvas>
     <!-- Navigation -->
     <nav>
@@ -213,6 +214,47 @@
                     <span>Flask</span>
                     <span>Web Security</span>
                 </div>
+                
+<!-- Interactive Security Activity Detector Demo -->
+<div class="security-demo">
+
+    <div class="demo-heading">
+        <span class="demo-indicator"></span>
+        BROWSER-BASED DEMO
+    </div>
+
+    <h4>Try the Sample Activity Analyzer</h4>
+
+    <p>
+        Select an example activity to see how this demonstration
+        classifies sample events.
+    </p>
+
+    <label for="activity-select">Choose sample activity</label>
+
+    <select id="activity-select">
+        <option value="">-- Select an activity --</option>
+        <option value="failed-login">Repeated failed login attempts</option>
+        <option value="unusual-request">Unusual request pattern</option>
+        <option value="normal-visit">Normal page visit</option>
+    </select>
+
+    <button type="button" id="analyze-activity">
+        Analyze Sample
+    </button>
+
+    <div id="activity-result" class="activity-result" aria-live="polite">
+        <span class="result-placeholder">
+            Your sample analysis will appear here.
+        </span>
+    </div>
+
+    <p class="demo-disclaimer">
+        Demonstration only. Uses predefined sample data, not a live
+        security scan or the Python backend.
+    </p>
+
+</div>
 
                 <a href="https://github.com/truelyshreya-dot/Security-Activity-Detector"
                    target="_blank"
