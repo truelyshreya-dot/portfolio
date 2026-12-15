@@ -252,3 +252,76 @@ cards.forEach(function (card) {
     drawNetwork();
 
 })();
+
+
+
+
+// =====================================
+// SECURITY ACTIVITY DETECTOR DEMO
+// =====================================
+
+(function () {
+    const activitySelect = document.getElementById("activity-select");
+    const analyzeButton = document.getElementById("analyze-activity");
+    const resultBox = document.getElementById("activity-result");
+
+    // Stop safely if the demo is not present.
+    if (!activitySelect || !analyzeButton || !resultBox) {
+        return;
+    }
+
+    const sampleActivities = {
+        "failed-login": {
+            level: "HIGH RISK",
+            className: "demo-high",
+            title: "Repeated failed login attempts",
+            explanation:
+                "Multiple unsuccessful login attempts may indicate a possible brute-force pattern."
+        },
+
+        "unusual-request": {
+            level: "MEDIUM RISK",
+            className: "demo-medium",
+            title: "Unusual request pattern",
+            explanation:
+                "This sample represents an unusual request pattern that may need investigation."
+        },
+
+        "normal-visit": {
+            level: "LOW RISK",
+            className: "demo-low",
+            title: "Normal page visit",
+            explanation:
+                "This sample represents an ordinary page visit with no suspicious behavior specified."
+        }
+    };
+
+    analyzeButton.addEventListener("click", function () {
+        const selectedActivity = activitySelect.value;
+
+        if (!selectedActivity) {
+            resultBox.className = "activity-result";
+            resultBox.textContent = "Please select a sample activity first.";
+            return;
+        }
+
+        const result = sampleActivities[selectedActivity];
+
+        if (!result) return;
+
+        resultBox.className = "activity-result " + result.className;
+
+        const label = document.createElement("span");
+        label.className = "risk-label";
+        label.textContent = result.level;
+
+        const title = document.createElement("strong");
+        title.textContent = result.title;
+
+        const explanation = document.createElement("p");
+        explanation.textContent = result.explanation;
+
+        resultBox.replaceChildren(label, title, explanation);
+    });
+})();
+
